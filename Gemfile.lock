@@ -160,7 +160,7 @@ GEM
     jbuilder (2.14.1)
       actionview (>= 7.0.0)
       activesupport (>= 7.0.0)
-    json (2.19.5)
+    json (2.19.8)
     kamal (2.11.0)
       activesupport (>= 7.0)
       base64 (~> 0.2)
@@ -194,7 +194,7 @@ GEM
       prism (~> 1.5)
     msgpack (1.8.0)
     multipart-post (2.4.1)
-    neighbor (1.0.0)
+    neighbor (1.2.0)
       activerecord (>= 7.2)
     net-http (0.9.1)
       uri (>= 0.11.1)
@@ -454,7 +454,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
-  neighbor (~> 1.0)
+  neighbor (~> 1.2)
   pg
   pragmatic_segmenter (~> 0.3)
   propshaft

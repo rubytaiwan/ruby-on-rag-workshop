@@ -71,7 +71,7 @@ end
 
 gem "ruby_llm", "~> 1.15"
 
-gem "neighbor", "~> 1.0"
+gem "neighbor", "~> 1.2"
 
 gem "tiktoken_ruby", "~> 0.0.6"
 
