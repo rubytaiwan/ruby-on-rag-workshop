@@ -1,0 +1,58 @@
+services:
+  application:
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+      args:
+        USERNAME: ${USER:-vscode}
+        USER_UID: ${USER_UID:-1000}
+        USER_GID: ${USER_GID:-1000}
+        TimeZone: Asia/Taipei
+    image: ruby-on-rag/development:latest
+    pull_policy: build
+    container_name: ruby-on-rag-development
+    depends_on:
+      - postgres
+    ports:
+      - "33000:3000"
+    volumes:
+      - .:/usr/workspace
+      - vscode-extensions:/home/${USER:-vscode}/.vscode-server/extensions
+      - vscode-extensions:/home/${USER:-vscode}/.vscode-server-insiders/extensions
+    command: sleep infinity
+
+  postgres:
+    image: pgvector/pgvector:pg15
+    container_name: ruby-on-rag-postgres
+    env_file:
+      - .env
+    restart: unless-stopped
+    ports:
+      - "35432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ruby-on-rag-pgadmin
+    env_file:
+      - .env
+    environment:
+      - PGADMIN_CONFIG_SERVER_MODE=False
+      - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
+    restart: unless-stopped
+    ports:
+      - "30080:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+      - ./pgadmin-servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      - postgres
+
+volumes:
+  vscode-extensions:
+    name: ruby-on-rag-vscode-extensions
+  postgres-data:
+    name: ruby-on-rag-postgres-data
+  pgadmin-data:
+    name: ruby-on-rag-pgadmin-data

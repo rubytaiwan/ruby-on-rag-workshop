@@ -1,0 +1,63 @@
+<tr id="document_<%= document.id %>">
+  <td class="px-3 py-2 text-center">
+    <input type="checkbox"
+           name="document_ids[]"
+           value="<%= document.id %>"
+           data-documents-target="checkbox"
+           class="rounded border-gray-300">
+  </td>
+  <td class="px-3 py-2 text-sm text-gray-900">
+    <%= link_to document_path(document), class: "font-medium text-indigo-600 hover:text-indigo-800 hover:underline" do %>
+      <%= document.filename %>
+    <% end %>
+    <% if document.file_hash.present? %>
+      <span class="block text-xs text-gray-400 mt-1 font-mono"><%= document.file_hash[0..11] %>...</span>
+    <% end %>
+  </td>
+  <td class="px-3 py-2 text-sm">
+    <% case document.status %>
+    <% when "indexing" %>
+      <span class="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-600 ring-1 ring-inset ring-indigo-200 animate-pulse">
+        <svg class="animate-spin -ml-1 mr-2 h-3 w-3 text-indigo-600" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Indexing...
+      </span>
+    <% when "indexed" %>
+      <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-600 ring-1 ring-inset ring-blue-200">
+        Indexed
+      </span>
+    <% when "created" %>
+      <span class="inline-flex items-center rounded-md bg-lime-100 px-2 py-1 text-xs font-medium text-lime-700 ring-1 ring-inset ring-lime-300">
+        Created
+      </span>
+    <% when "failed" %>
+      <span class="inline-flex items-center rounded-md bg-rose-100 px-2 py-1 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-400/30">
+        Failed
+      </span>
+    <% else %>
+      <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-700 ring-1 ring-inset ring-gray-600/20">
+        <%= document.status %>
+      </span>
+    <% end %>
+  </td>
+  <td class="px-3 py-2 text-sm text-gray-500">
+    <%= document.document_chunks.size %>
+  </td>
+  <td class="px-3 py-2 text-sm text-gray-500">
+    <% if document.indexed_at.present? %>
+      <%= document.indexed_at.in_time_zone.strftime("%Y-%m-%d %H:%M") %>
+    <% else %>
+      <span class="text-gray-400">-</span>
+    <% end %>
+  </td>
+  <td class="px-3 py-2 text-sm text-gray-500">
+    <%= document.created_at.in_time_zone.strftime("%Y-%m-%d %H:%M") %>
+  </td>
+  <td class="px-3 py-2 text-sm text-right">
+    <%= button_to "Delete", document_path(document), method: :delete, 
+        class: "rounded-md px-2.5 py-1.5 bg-rose-500 hover:bg-rose-600 text-white text-xs font-medium cursor-pointer",
+        data: { turbo_confirm: "Are you sure you want to delete '#{document.filename}'? This will also delete all #{document.document_chunks.size} chunks." } %>
+  </td>
+</tr>

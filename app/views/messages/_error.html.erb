@@ -1,0 +1,13 @@
+<div id="message_<%= message.id %>" class="w-full sm:w-auto my-5 space-y-3 rounded-md px-3 py-2 bg-rose-100 border border-rose-300">
+  <div>
+    <span class="inline-block rounded px-2 py-0.5 text-xs font-medium bg-rose-200 text-rose-800">
+      <%= title.presence || "Error" %>
+    </span>
+  </div>
+
+  <pre class="whitespace-pre-wrap text-rose-900 text-sm overflow-x-auto"><%= error_message %></pre>
+
+  <div>
+    <span class="text-sm text-rose-700"><%= message.created_at&.in_time_zone&.strftime("%I:%M %p") %></span>
+  </div>
+</div>

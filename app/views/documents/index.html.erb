@@ -1,0 +1,97 @@
+<% content_for :title, "Documents" %>
+
+<%= turbo_stream_from "documents" %>
+
+<div class="w-full" data-controller="documents">
+  <div class="flex justify-between items-center mb-5">
+    <h1 class="font-bold text-4xl">Documents</h1>
+
+    <div class="flex items-center gap-2">
+      <%= button_to "Index Selected", reindex_selected_documents_path,
+          method: :post,
+          class: "rounded-md px-3.5 py-2.5 bg-blue-400 hover:bg-blue-500 text-white block font-medium cursor-pointer",
+          form: {
+            id: "reindex-form",
+            data: {
+              documents_target: "reindexForm",
+              action: "submit->documents#submitReindex turbo:submit-end->documents#clearSelection"
+            }
+          } %>
+
+      <button
+        type="button"
+        onclick="document.getElementById('upload-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';"
+        class="
+          rounded-md px-3.5 py-2.5 bg-indigo-500 hover:bg-indigo-600
+          text-white block font-medium cursor-pointer
+        "
+      >
+        Upload
+      </button>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <%= render "documents/upload_modal" %>
+
+  <!-- Statistics Summary -->
+  <%= render "documents/stats", stats: @stats %>
+
+  <!-- Documents Table -->
+  <div id="documents" class="mt-5 overflow-x-auto">
+    <% if @documents.any? %>
+      <div class="overflow-hidden rounded-lg border border-gray-300">
+        <table class="min-w-full divide-y divide-gray-300">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-3 py-2 text-center text-sm font-semibold text-gray-900">
+                <input
+                  type="checkbox"
+                  data-documents-target="selectAll"
+                  data-action="change->documents#toggleAll"
+                  class="rounded border-gray-300"
+                >
+              </th>
+
+              <th class="px-3 py-2 text-left text-sm font-semibold text-gray-900">
+                Filename
+              </th>
+
+              <th class="px-3 py-2 text-left text-sm font-semibold text-gray-900">
+                Status
+              </th>
+
+              <th class="px-3 py-2 text-left text-sm font-semibold text-gray-900">
+                Chunks
+              </th>
+
+              <th class="px-3 py-2 text-left text-sm font-semibold text-gray-900">
+                Indexed At
+              </th>
+
+              <th class="px-3 py-2 text-left text-sm font-semibold text-gray-900">
+                Created At
+              </th>
+
+              <th class="px-3 py-2 text-left text-sm font-semibold text-gray-900"></th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-gray-200 bg-white">
+            <% @documents.each do |document| %>
+              <%= render "documents/document", document: document %>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="text-center my-10 bg-gray-50 border border-gray-200 rounded-md py-10">
+        <p class="text-gray-500 mb-4">No documents found.</p>
+
+        <p class="text-sm text-gray-400">
+          Upload files and use "Index Selected" to start indexing.
+        </p>
+      </div>
+    <% end %>
+  </div>
+</div>

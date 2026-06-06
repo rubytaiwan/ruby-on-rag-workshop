@@ -1,0 +1,28 @@
+default: &default
+  # 知識庫領域描述，影響系統提示詞
+  knowledge_base_domain: <%= ENV["KNOWLEDGE_BASE_DOMAIN"].presence || "specific topics and documentation" %>
+
+  # 檢索設定
+  top_k_results: <%= ENV.fetch("TOP_K_RESULTS", 7).to_i %>
+  similarity_threshold: <%= ENV.fetch("SIMILARITY_THRESHOLD", 0.4).to_f %>
+  tool_trigger_threshold: <%= ENV.fetch("TOOL_TRIGGER_THRESHOLD", 0.6).to_f %>
+
+  # 文件切塊設定
+  chunk_size: <%= ENV.fetch("CHUNK_SIZE", 1500).to_i %>
+  chunk_overlap: <%= ENV.fetch("CHUNK_OVERLAP", 64).to_i %>
+  default_document_language: <%= ENV.fetch("DEFAULT_DOCUMENT_LANGUAGE", "zh") %>
+  embedding_batch_size: <%= ENV.fetch("EMBEDDING_BATCH_SIZE", 20).to_i %>
+
+  # MMR 多樣性檢索設定
+  use_mmr: <%= ENV.fetch("USE_MMR", "false") == "true" %>
+  mmr_lambda: <%= ENV.fetch("MMR_LAMBDA", 0.5).to_f %>
+  mmr_fetch_k: <%= ENV.fetch("MMR_FETCH_K", 20).to_i %>
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default

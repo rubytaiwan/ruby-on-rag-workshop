@@ -1,0 +1,26 @@
+<div id="document-stats" class="mt-5 grid grid-cols-2 md:grid-cols-6 gap-4">
+  <div class="bg-white border border-gray-200 rounded-md px-4 py-3">
+    <p class="text-sm text-gray-500">Total Documents</p>
+    <p class="text-2xl font-bold text-gray-900"><%= stats[:total_documents] %></p>
+  </div>
+  <div class="bg-white border border-gray-200 rounded-md px-4 py-3">
+    <p class="text-sm text-gray-500">Total Chunks</p>
+    <p class="text-2xl font-bold text-gray-900"><%= stats[:total_chunks] %></p>
+  </div>
+  <div class="bg-blue-50 border border-blue-200 rounded-md px-4 py-3">
+    <p class="text-sm text-blue-500">Indexed</p>
+    <p class="text-2xl font-bold text-blue-600"><%= stats[:indexed_count] %></p>
+  </div>
+  <div class="bg-indigo-50 border border-indigo-200 rounded-md px-4 py-3">
+    <p class="text-sm text-indigo-600">Indexing</p>
+    <p class="text-2xl font-bold text-indigo-700"><%= stats[:indexing_count] %></p>
+  </div>
+  <div class="bg-rose-50 border border-rose-200 rounded-md px-4 py-3">
+    <p class="text-sm text-rose-600">Failed</p>
+    <p class="text-2xl font-bold text-rose-700"><%= stats[:failed_count] %></p>
+  </div>
+    <div class="bg-lime-100 border border-lime-300 rounded-md px-4 py-3">
+    <p class="text-sm text-lime-700">Created</p>
+    <p class="text-2xl font-bold text-lime-800"><%= stats[:created_count] %></p>
+  </div>
+</div>

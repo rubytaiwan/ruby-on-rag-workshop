@@ -1,0 +1,151 @@
+<% if message.sources.present? %>
+  <div class="mt-3 border-t border-lime-200 pt-3" data-controller="toggle">
+    <button
+      type="button"
+      class="
+        w-full text-left hover:bg-lime-100 rounded px-2 py-1.5
+        transition-colors
+      "
+      data-action="click->toggle#toggle"
+    >
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg
+            data-toggle-target="icon"
+            class="w-4 h-4 text-lime-600 transition-transform"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            ></path>
+          </svg>
+
+          <span class="text-sm font-medium text-lime-700">
+            Sources (<%= message.sources.size %>)
+          </span>
+        </div>
+      </div>
+    </button>
+
+    <div data-toggle-target="content" class="mt-2 space-y-2">
+      <% message.sources.each_with_index do |source, index| %>
+        <div class="bg-white rounded-lg border border-lime-200 p-3 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-2 flex-1 min-w-0">
+              <span
+                class="
+                  inline-flex items-center justify-center w-6 h-6
+                  rounded-full bg-lime-100 text-lime-700 text-xs
+                  font-semibold flex-shrink-0
+                "
+              >
+                <%= index + 1 %>
+              </span>
+
+              <div class="flex-1 min-w-0">
+                <% document_id = source["document_id"] || source[:document_id] %>
+
+                <% if document_id.present? %>
+                  <%= link_to document_path(document_id), class: "font-medium text-indigo-500 hover:text-indigo-600 text-sm truncate block" do %>
+                    <%= source["filename"] || source[:filename] %>
+                  <% end %>
+                <% else %>
+                  <div class="font-medium text-gray-900 text-sm truncate">
+                    <%= source["filename"] || source[:filename] %>
+                  </div>
+                <% end %>
+
+                <% heading = source["heading"] || source[:heading] %>
+
+                <% if heading.present? %>
+                  <div class="text-xs text-gray-600 mt-0.5 truncate">
+                    <%= heading %>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+
+            <div class="flex-shrink-0">
+              <span
+                class="
+                  inline-flex items-center px-2 py-1 rounded-full text-xs
+                  font-medium bg-lime-100 text-lime-700 whitespace-nowrap
+                "
+              >
+                <%= ((source["relevance_score"] || source[:relevance_score]) * 100).round %>%
+              </span>
+            </div>
+          </div>
+
+          <% if source_chunk_exists?(source) %>
+            <% preview = source_content_preview(source) %>
+            <% full_content = source_content_full(source) %>
+            <% has_more = full_content.present? && full_content.length > 200 %>
+            <% if preview.present? %>
+              <% if has_more %>
+                <!-- Content with toggle for full/preview -->
+                <div class="mt-2" data-controller="toggle">
+                  <!-- Preview content (default visible) -->
+                  <div
+                    data-toggle-target="content"
+                    class="
+                      text-xs text-gray-600 leading-relaxed prose prose-xs
+                      max-w-none break-words
+                    "
+                  >
+                    <%= markdown(preview) %>
+                  </div>
+
+                  <!-- Full content (hidden by default) -->
+                  <div
+                    data-toggle-target="content"
+                    class="
+                      hidden text-xs text-gray-600 leading-relaxed prose
+                      prose-xs max-w-none break-words
+                    "
+                  >
+                    <%= markdown(full_content) %>
+                  </div>
+                  <!-- Toggle button -->
+                  <button
+                    type="button"
+                    class="
+                      mt-2 text-xs text-indigo-500 hover:text-indigo-700
+                      font-medium
+                    "
+                    data-action="click->toggle#toggle"
+                  >
+                    <span data-toggle-target="content">Show full content</span>
+
+                    <span data-toggle-target="content" class="hidden">
+                      Show less
+                    </span>
+                  </button>
+                </div>
+              <% else %>
+                <!-- Short content, show directly without toggle -->
+                <div
+                  class="
+                    mt-2 text-xs text-gray-600 leading-relaxed prose prose-xs
+                    max-w-none break-words
+                  "
+                >
+                  <%= markdown(preview) %>
+                </div>
+              <% end %>
+            <% end %>
+          <% else %>
+            <div class="mt-2 text-xs text-gray-400 italic">
+              (This referenced content has been edited or deleted)
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

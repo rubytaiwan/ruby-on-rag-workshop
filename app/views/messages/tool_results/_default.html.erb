@@ -1,0 +1,27 @@
+<% error_message = tool.tool_error_message %>
+<% if error_message.present? %>
+  <%= render "messages/error",
+    message: tool,
+    title: "Tool Result Error",
+    error_message: error_message %>
+<% else %>
+  <div id="message_<%= tool.id %>" class="w-full sm:w-auto my-5 rounded-md bg-gray-50 border border-gray-200" data-controller="toggle">
+    <button type="button" class="w-full px-3 py-2 text-left hover:bg-gray-100 transition-colors" data-action="click->toggle#toggle">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg data-toggle-target="icon" class="w-4 h-4 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+          <span class="inline-block rounded px-2 py-0.5 text-xs font-medium bg-gray-200 text-gray-700">
+            Tool Result
+          </span>
+        </div>
+        <span class="text-sm text-gray-500"><%= tool.created_at&.in_time_zone&.strftime("%I:%M %p") %></span>
+      </div>
+    </button>
+
+    <div data-toggle-target="content" class="px-3 pb-2 space-y-2">
+      <pre class="whitespace-pre-wrap text-gray-700 text-sm overflow-x-auto bg-white rounded p-2"><%= tool.content.presence || "(no output)" %></pre>
+    </div>
+  </div>
+<% end %>

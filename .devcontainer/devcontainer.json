@@ -1,0 +1,54 @@
+{
+  "name": "ruby-on-rag",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "application",
+  "workspaceFolder": "/usr/workspace",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "#terminal.integrated.profiles.linux#": "/bin/bash",
+        "cSpell.enabled": true,
+
+        /* Force ruby-lsp to use ruby from PATH ins
+        tead of the default /usr/bin/ruby */
+        "rubyLsp.rubyVersionManager": {
+          "identifier": "custom"
+        },
+        "rubyLsp.customRubyCommand": "PATH=/usr/local/bin:$PATH",
+
+        /* Tell ruby-lsp to ignore ERB files to avoid some conflict errors */
+        "rubyLsp.featuresConfiguration": {
+          "erb": false
+        },
+
+        /* Ruby core configuration */
+        "[ruby]": {
+          "editor.defaultFormatter": "Shopify.ruby-lsp",
+          "editor.formatOnSave": true,
+          "editor.tabSize": 2,
+          "editor.insertSpaces": true
+        },
+
+        /* ERB configuration: Disable formatOnSave for now.
+           Note: herb-lsp native formatter is coming soon in future releases.
+        */
+        "[erb]": {
+          "editor.formatOnSave": false
+        },
+
+        /* Herb LSP features */
+        "languageServerHerb.linter.enabled": true
+      },
+      "extensions": [
+        "Shopify.ruby-lsp",
+        "marcoroth.herb-lsp",
+        "aki77.rails-db-schema",
+        "streetsidesoftware.code-spell-checker",
+        "gruntfuggly.todo-tree"
+      ]
+    }
+  }
+}

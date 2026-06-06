@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Workspace" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Workspace">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-md px-4">
+      <% if notice.present? %>
+        <div data-controller="toast" class="bg-lime-50 border-l-4 border-lime-500 rounded-md shadow-lg p-4 mb-4 flex items-start gap-3 transition-all duration-300 ease-out translate-y-[-200%] opacity-0">
+          <svg class="w-6 h-6 text-lime-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <p class="text-sm text-lime-800 flex-1"><%= notice %></p>
+          <button data-action="click->toast#close" class="text-lime-500 hover:text-lime-700 flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      <% end %>
+      <% if alert.present? %>
+        <div data-controller="toast" class="bg-rose-50 border-l-4 border-rose-500 rounded-md shadow-lg p-4 mb-4 flex items-start gap-3 transition-all duration-300 ease-out translate-y-[-200%] opacity-0">
+          <svg class="w-6 h-6 text-rose-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <p class="text-sm text-rose-800 flex-1"><%= alert %></p>
+          <button data-action="click->toast#close" class="text-rose-500 hover:textrrosed-700 flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white border-b border-gray-200 fixed w-full top-0 z-50">
+      <div class="container mx-auto px-5">
+        <div class="flex items-center h-16">
+          <div class="flex items-center gap-1">
+            <%= link_to "Chats", chats_path, class: "px-4 py-2 rounded-md text-sm font-medium #{current_page?(chats_path) || controller_name == 'chats' ? 'bg-indigo-500 text-white' : 'text-gray-700 hover:bg-indigo-100'}" %>
+            <%= link_to "Documents", documents_path, class: "px-4 py-2 rounded-md text-sm font-medium #{current_page?(documents_path) || controller_name == 'documents' ? 'bg-indigo-500 text-white' : 'text-gray-700 hover:bg-indigo-100'}" %>
+            <%= link_to "Models", models_path, class: "px-4 py-2 rounded-md text-sm font-medium #{current_page?(models_path) || controller_name == 'models' ? 'bg-indigo-500 text-white' : 'text-gray-700 hover:bg-indigo-100'}" %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mx-auto mt-20 px-5 flex">
+      <%= yield %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+default: &default
+  api_key: <%= ENV["OPENAI_API_KEY"].presence || Rails.application.credentials.dig(:openai_api_key) %>
+  chat_model: <%= ENV.fetch("OPENAI_CHAT_MODEL", "gpt-4o-mini") %>
+  embedding_model: <%= ENV.fetch("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small") %>
+  max_tokens: <%= ENV.fetch("OPENAI_MAX_TOKENS", 2000).to_i %>
+  temperature: <%= ENV.fetch("OPENAI_TEMPERATURE", 0.7).to_f %>
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default
